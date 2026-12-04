@@ -91,30 +91,35 @@ disableKinds = ["taxonomy", "term"]
   pageRef = "/showcase"
   weight = 3
 [[languages.zh.menus.main]]
+  identifier = "founders"
+  name = "团队创始人"
+  pageRef = "/founders"
+  weight = 4
+[[languages.zh.menus.main]]
   identifier = "team"
   name = "团队成员"
   pageRef = "/team"
-  weight = 4
+  weight = 5
 [[languages.zh.menus.main]]
   identifier = "publications"
   name = "发表论文"
   pageRef = "/publications"
-  weight = 5
+  weight = 6
 [[languages.zh.menus.main]]
   identifier = "books"
   name = "学术专著"
   pageRef = "/books"
-  weight = 6
+  weight = 7
 [[languages.zh.menus.main]]
   identifier = "awards"
   name = "奖励荣誉"
   pageRef = "/awards"
-  weight = 7
+  weight = 8
 [[languages.zh.menus.main]]
   identifier = "cv"
   name = "个人履历"
   pageRef = "/cv"
-  weight = 8
+  weight = 9
 
 # ---------- English nav ----------
 [[languages.en.menus.main]]
@@ -157,3 +162,4 @@ disableKinds = ["taxonomy", "term"]
   name = "CV"
   pageRef = "/cv"
   weight = 8
+

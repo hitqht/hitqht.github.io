@@ -74,6 +74,9 @@
   {{ end }}
   <script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" $ld | jsonify | safeJS }}</script>
 
+{{ else if eq .Params.kind "founders" }}
+  {{ partial "founders.html" . }}
+
 {{ else if eq .Params.kind "team" }}
   <div class="pi-card">
     {{ partial "img.html" (dict "src" site.Params.portrait "alt" (cond (eq $lang "zh") $selfZh $selfEn) "widths" (slice 240 400) "sizes" "176px" "fallback" site.Params.portraitFallback) }}
@@ -294,3 +297,4 @@
   </section>
 
 {{ end }}
+

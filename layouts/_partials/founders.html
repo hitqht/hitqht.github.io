@@ -1,0 +1,15 @@
+<div class="founders-list">
+  {{ range $i, $founder := hugo.Data.founders }}
+  <article class="founder-profile" aria-labelledby="{{ .id }}">
+    <div class="founder-portrait">
+      {{ partial "img.html" (dict "src" .image "alt" (printf "%s教授" .name) "widths" (slice 240 400 600) "sizes" "(max-width: 640px) 160px, 200px" "eager" (eq $i 0)) }}
+    </div>
+    <div class="founder-copy">
+      <h2 id="{{ .id }}">{{ .name }}</h2>
+      {{ range .paragraphs }}
+      <p>{{ . }}</p>
+      {{ end }}
+    </div>
+  </article>
+  {{ end }}
+</div>

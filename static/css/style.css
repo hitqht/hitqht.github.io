@@ -1487,7 +1487,7 @@ footer a:hover { color: var(--ink); text-decoration: underline; }
   .research-dirs ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-@media (max-width: 860px) {
+@media (max-width: 980px) {
   .nav-toggle { display: block; }
   .nav-inner { flex-wrap: wrap; }
   .nav-brand { margin-right: 0; }
@@ -1507,7 +1507,9 @@ footer a:hover { color: var(--ink); text-decoration: underline; }
   .site-nav ul li:last-child a { border-bottom: 0; }
   .site-nav ul a.active::after { display: none; }
   .site-nav ul a.active { color: var(--accent); }
+}
 
+@media (max-width: 860px) {
   .band { padding: 72px 0; }
   .hero-inner { padding-top: 56px; padding-bottom: 48px; gap: 40px; }
   .hero-stats { flex-basis: 100%; }
@@ -1545,4 +1547,32 @@ footer a:hover { color: var(--ink); text-decoration: underline; }
   .award-card.is-prize { grid-template-columns: 80px minmax(0, 1fr); }
   .member-photo { width: 120px; height: 120px; }
   .tile-body { padding: 24px 22px 4px; }
+}
+
+
+/* ---------- 团队创始人 ---------- */
+.founders-list { border-top: 1px solid var(--line); }
+.founder-profile {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 48px;
+  padding: 48px 0;
+  border-bottom: 1px solid var(--line);
+  align-items: start;
+}
+.founder-portrait img {
+  display: block;
+  width: 200px;
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--r-sm);
+}
+.founder-copy { min-width: 0; }
+.founder-copy h2 { margin: 0 0 24px; scroll-margin-top: 80px; }
+.founder-copy p { margin: 0 0 18px; color: var(--ink-2); line-height: 1.9; }
+.founder-copy p:last-child { margin-bottom: 0; }
+@media (max-width: 640px) {
+  .founder-profile { grid-template-columns: 1fr; gap: 24px; padding: 32px 0; }
+  .founder-portrait img { width: 160px; }
+  .founder-copy h2 { margin-bottom: 20px; }
 }

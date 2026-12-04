@@ -5,7 +5,7 @@ translationKey: light-wuye
 category: light
 weight: 21
 visual: photo
-problem: Embeds in precast members are still measured by hand, so the line pace and the inspection record fall out of step.
+scene: Measuring embeds in precast members and judging pass or fail
 audience: Precast factories
 tags:
   - Embeds

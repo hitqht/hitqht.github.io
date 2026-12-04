@@ -5,7 +5,7 @@ translationKey: robot-alc
 category: robot
 weight: 43
 visual: render
-problem: ALC 墙板自重大，人工肩扛扶板强度高、易砸伤。
+scene: ALC 墙板安装
 audience: 装配式住宅与学校等 ALC 墙板安装现场
 tags:
   - 安装

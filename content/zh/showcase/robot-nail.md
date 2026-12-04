@@ -5,7 +5,7 @@ translationKey: robot-nail
 category: robot
 weight: 41
 visual: render
-problem: 钢结构与预制构件连接板打钉靠人工，强度高、一致性差。
+scene: 钢结构与预制构件连接板打钉
 audience: 建筑钢结构、预制构件打钉紧固工序
 tags:
   - 安装

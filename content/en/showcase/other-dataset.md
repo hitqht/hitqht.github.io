@@ -1,11 +1,11 @@
 ---
 title: Data Management Standard System
-description: Several organizations submit quality and safety files online, and a board shows who has not.
+description: Administrators assign quality and safety tasks, project teams upload files, and a board shows holdings by category.
 translationKey: other-dataset
 category: other
 weight: 61
-visual: photo
-problem: Files sit with each organization, progress is opaque, and sorting them is still manual.
+visual: render
+scene: Quality and safety submissions across projects
 audience: Owners, groups, and multi-project offices
 tags:
   - Submissions
@@ -14,5 +14,5 @@ tags:
 ---
 
 - Administrators issue tasks; project teams upload files
-- A leadership board ranks progress
+- A task board shows holdings by category
 - Fits jobs where many organizations hand in the same records

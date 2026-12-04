@@ -5,7 +5,7 @@ translationKey: light-wuye
 category: light
 weight: 21
 visual: photo
-problem: 预制构件预埋件靠人工测量，产线节拍和质检记录对不上。
+scene: 预制构件预埋件的尺寸测量与合格判定
 audience: 预制构件厂
 tags:
   - 预埋件

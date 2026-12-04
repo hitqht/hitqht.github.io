@@ -5,7 +5,7 @@ translationKey: paikece
 category: app
 weight: 10
 visual: phone
-problem: 安全员、质量员靠纸质记录和散落照片管整改，闭环经常断在现场。
+scene: 施工现场安全与质量巡检
 audience: 施工单位安全员、质量员
 tags:
   - 手机应用

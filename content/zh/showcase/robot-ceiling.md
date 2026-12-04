@@ -5,7 +5,7 @@ translationKey: robot-ceiling
 category: robot
 weight: 42
 visual: render
-problem: 吊顶面板安装需要登高仰面作业，风险高、效率低。
+scene: 室内吊顶面板安装
 audience: 建筑装饰装修吊顶安装
 tags:
   - 安装

@@ -5,7 +5,7 @@ translationKey: robot-alc
 category: robot
 weight: 43
 visual: render
-problem: ALC panels are heavy; carrying and holding them by hand is hard and risky.
+scene: Setting ALC wall panels
 audience: Prefabricated housing and school wall crews
 tags:
   - Installation

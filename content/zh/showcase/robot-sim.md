@@ -5,7 +5,7 @@ translationKey: robot-sim
 category: robot
 weight: 45
 visual: render
-problem: 安全应急与机器人教学需要可复盘、可扩展的沉浸式实训环境。
+scene: 安全应急与机器人实训
 audience: 高校、职业院校与企业培训中心
 tags:
   - 教学

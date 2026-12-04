@@ -5,7 +5,7 @@ translationKey: robot-cage
 category: robot
 weight: 46
 visual: render
-problem: 钢筋笼质检靠卷尺和肉眼抽检，效率低、缺少完整三维记录。
+scene: 预制厂钢筋笼几何量测
 audience: 预制构件厂质检与相关科研
 tags:
   - 检测

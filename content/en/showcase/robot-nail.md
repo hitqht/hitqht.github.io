@@ -5,7 +5,7 @@ translationKey: robot-nail
 category: robot
 weight: 41
 visual: render
-problem: Connector-plate nailing is still manual, hard, and uneven.
+scene: Nailing connector plates on steel and precast work
 audience: Steel and precast fastening crews
 tags:
   - Installation

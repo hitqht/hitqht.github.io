@@ -5,7 +5,7 @@ translationKey: robot-cable
 category: robot
 weight: 44
 visual: render
-problem: Cable trenches are narrow and rough; dragging and arranging cable by hand is hard and unsafe.
+scene: Laying cable in substation trenches
 audience: Substation and tunnel secondary-cable crews
 tags:
   - Cable laying

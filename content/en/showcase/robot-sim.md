@@ -5,7 +5,7 @@ translationKey: robot-sim
 category: robot
 weight: 45
 visual: render
-problem: Safety and robotics training need an immersive bay that can be recorded and extended.
+scene: Safety and robotics training bays
 audience: Universities, vocational schools, and training centers
 tags:
   - Teaching

@@ -5,7 +5,7 @@ translationKey: robot-teach
 category: robot
 weight: 40
 visual: render
-problem: Teaching and research need an open platform that can be rebuilt and extended.
+scene: University robotics teaching and lab work
 audience: Mechanical, automation, and robotics labs
 tags:
   - Teaching

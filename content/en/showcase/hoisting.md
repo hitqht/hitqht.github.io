@@ -5,7 +5,7 @@ translationKey: hoisting
 category: hoist
 weight: 30
 visual: photo
-problem: Steel-beam placement is still judged by eye, so misalignment shows up only after the piece is down.
+scene: Guiding a steel beam into place
 audience: Steel and prefabricated erection crews
 tags:
   - Guided placement

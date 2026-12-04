@@ -5,7 +5,7 @@ translationKey: robot-ceiling
 category: robot
 weight: 42
 visual: render
-problem: Ceiling work means climbing and looking up; it is slow and unsafe.
+scene: Installing interior ceiling panels
 audience: Interior ceiling installation crews
 tags:
   - Installation

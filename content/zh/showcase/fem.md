@@ -5,7 +5,7 @@ translationKey: fem
 category: fem
 weight: 50
 visual: render
-problem: 施工方案和结构设计里的验算，需要一套能按单元和工况复用的求解算法。
+scene: 建筑结构的杆系与壳体验算
 audience: 结构计算与施工方案技术团队
 tags:
   - 结构计算

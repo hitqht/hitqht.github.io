@@ -5,7 +5,7 @@ translationKey: paikece
 category: app
 weight: 10
 visual: phone
-problem: Safety and quality officers still chase paper notes and scattered photos, so the loop breaks on site.
+scene: Safety and quality rounds on site
 audience: Safety and quality officers on construction projects
 tags:
   - Mobile app

@@ -5,7 +5,7 @@ translationKey: light-erhang
 category: light
 weight: 20
 visual: photo
-problem: 预制墙板隐蔽工程要在模台上完成扫描和质检，人工量测跟不上产线。
+scene: 预制墙板模台上的隐蔽工程质检
 audience: 预制构件厂质检与产线
 tags:
   - 墙板隐检

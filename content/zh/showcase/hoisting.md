@@ -5,7 +5,7 @@ translationKey: hoisting
 category: hoist
 weight: 30
 visual: photo
-problem: 钢梁吊装就位主要靠目测，偏差要到落位后才发现。
+scene: 钢梁吊装就位引导
 audience: 钢结构与装配式吊装现场
 tags:
   - 就位引导

@@ -5,7 +5,7 @@ translationKey: robot-teach
 category: robot
 weight: 40
 visual: render
-problem: 机器人教学与科研需要软硬件开放、便于拆装改造的综合平台。
+scene: 高校机器人教学与科研实验
 audience: 高校机械、自动化、机器人等专业教学与科研
 tags:
   - 教学

@@ -5,7 +5,7 @@ translationKey: robot-cage
 category: robot
 weight: 46
 visual: render
-problem: Cage checks still rely on tape and eye sampling, with little full 3D record.
+scene: Measuring rebar-cage geometry in the plant
 audience: Precast plant QA and related labs
 tags:
   - Inspection

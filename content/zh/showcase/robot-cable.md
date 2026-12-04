@@ -5,7 +5,7 @@ translationKey: robot-cable
 category: robot
 weight: 44
 visual: render
-problem: 电缆沟狭窄、地面差，人工拖拽排布强度高、风险大。
+scene: 变电站电缆沟敷设
 audience: 变电站、配电室、电缆隧道二次电缆敷设
 tags:
   - 敷设

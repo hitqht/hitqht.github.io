@@ -5,7 +5,7 @@ translationKey: light-erhang
 category: light
 weight: 20
 visual: photo
-problem: Hidden work on precast walls must be scanned and checked on the mold table; hand measurement cannot keep up.
+scene: Hidden-work inspection of precast walls on the mold table
 audience: Precast plant QA and production lines
 tags:
   - Wall inspection

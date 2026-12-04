@@ -5,7 +5,7 @@ translationKey: fem
 category: fem
 weight: 50
 visual: render
-problem: Scheme and design checks need solver algorithms that can be reused across element types and load cases.
+scene: Frame and shell checks for building structures
 audience: Structural analysis and scheme teams
 tags:
   - Structural analysis

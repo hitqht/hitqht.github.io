@@ -1,9 +1,10 @@
 {{ $rel := printf "media/showcase/%s/%s" .slug .name }}
+{{ $out := $rel | relURL }}
 {{ $r := resources.Get $rel }}
 {{ if and $r (in (slice "jpeg" "png") $r.MediaType.SubType) }}
   {{ $w := $r.Width }}
   {{ if gt $w 1600 }}{{ $w = 1600 }}{{ end }}
   {{ $img := $r.Resize (printf "%dx webp q78 Lanczos" $w) }}
-  {{ return $img.RelPermalink }}
+  {{ $out = $img.RelPermalink }}
 {{ end }}
-{{ return ($rel | relURL) }}
+{{ return $out }}

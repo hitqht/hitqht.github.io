@@ -86,6 +86,7 @@
 {{ else }}
 {{ $heroKey := "" }}
 {{ with .Params.kind }}{{ $heroKey = . }}{{ end }}
+{{ if and (not $heroKey) (eq .Section "showcase") (eq .Kind "section") }}{{ $heroKey = "showcase" }}{{ end }}
 {{ $heroPath := "" }}
 {{ if $heroKey }}
   {{ if fileExists (printf "static/media/misc/hero-%s.jpg" $heroKey) }}

@@ -38,6 +38,28 @@
     </div>
   </section>
 
+  {{ with site.GetPage "/showcase" }}
+  {{ $items := slice }}
+  {{ range slice "/showcase/paikece" "/showcase/light-erhang" "/showcase/robot-ceiling" }}
+    {{ with site.GetPage . }}{{ $items = $items | append . }}{{ end }}
+  {{ end }}
+  {{ if $items }}
+  <section class="band">
+    <div class="band-inner home-showcase">
+      <div class="section-head">
+        <h2>{{ T "showcase" }}</h2>
+        <a class="text-link" href="{{ .RelPermalink }}">{{ T "view_all" }}</a>
+      </div>
+      <div class="showcase-home">
+        {{ range $items }}
+          {{ partial "showcase-card.html" (dict "page" . "compact" true) }}
+        {{ end }}
+      </div>
+    </div>
+  </section>
+  {{ end }}
+  {{ end }}
+
   <section class="band">
     <div class="band-inner home-split">
       <div>

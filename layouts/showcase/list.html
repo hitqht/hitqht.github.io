@@ -1,0 +1,25 @@
+{{ define "main" }}
+{{ $cats := slice "app" "light" "hoist" "robot" "fem" "other" }}
+<nav class="showcase-jump" aria-label="{{ T "showcase" }}">
+  {{ range $cat := $cats }}
+    {{ with where $.RegularPages "Params.category" $cat }}
+    <a href="#cat-{{ $cat }}">{{ T (printf "showcase_cat_%s" $cat) }}</a>
+    {{ end }}
+  {{ end }}
+</nav>
+<section class="showcase-block">
+  {{ range $cat := $cats }}
+    {{ $list := where $.RegularPages "Params.category" $cat }}
+    {{ if $list }}
+    <section class="showcase-cat" id="cat-{{ $cat }}">
+      <h2 class="showcase-cat-title">{{ T (printf "showcase_cat_%s" $cat) }}</h2>
+      <div class="showcase-list is-grid">
+        {{ range $list.ByWeight }}
+          {{ partial "showcase-card.html" (dict "page" . "compact" true) }}
+        {{ end }}
+      </div>
+    </section>
+    {{ end }}
+  {{ end }}
+</section>
+{{ end }}

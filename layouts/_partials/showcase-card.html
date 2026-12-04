@@ -1,0 +1,37 @@
+{{ $p := .page }}
+{{ $slug := $p.File.ContentBaseName }}
+{{ $media := partial "showcase-media.html" (dict "slug" $slug) }}
+{{ $coverName := "" }}
+{{ $cardFile := $media.card }}
+{{ if $cardFile }}
+  {{ $coverName = $cardFile }}
+{{ else }}
+  {{ with index $media.photos 0 }}{{ $coverName = . }}{{ end }}
+{{ end }}
+{{ $cover := "" }}
+{{ with $coverName }}
+  {{ $cover = partial "showcase-src.html" (dict "slug" $slug "name" .) }}
+{{ end }}
+{{ $n := len $media.photos }}
+{{ $compact := .compact }}
+{{ $visual := or $p.Params.visual "photo" }}
+<a class="showcase-card has-photo is-{{ $visual }}{{ if $cardFile }} has-card{{ end }}{{ if $compact }} is-compact{{ end }}" href="{{ $p.RelPermalink }}">
+  <div class="showcase-thumb">
+    {{ if $cover }}
+    <img class="showcase-photo" src="{{ $cover }}" alt="{{ $p.Title }}">
+    {{ else }}
+    <div class="showcase-mark" aria-hidden="true"></div>
+    {{ end }}
+    {{ if gt $n 1 }}
+    <span class="showcase-count">{{ T "showcase_photos" $n }}</span>
+    {{ end }}
+  </div>
+  <div class="showcase-body">
+    {{ with index $p.Params.tags 0 }}
+    <p class="showcase-kicker">{{ . }}</p>
+    {{ end }}
+    <h3 class="showcase-title">{{ $p.Title }}</h3>
+    {{ with $p.Description }}<p class="showcase-summary">{{ . }}</p>{{ end }}
+    <span class="showcase-more">{{ T "showcase_open" }} →</span>
+  </div>
+</a>

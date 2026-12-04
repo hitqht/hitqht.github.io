@@ -1,0 +1,101 @@
+{{ define "main" }}
+{{ $slug := .File.ContentBaseName }}
+{{ $media := partial "showcase-media.html" (dict "slug" $slug) }}
+{{ $photos := $media.photos }}
+{{ $clips := $media.clips }}
+{{ $visual := or .Params.visual "photo" }}
+{{ $total := len $photos }}
+<article class="showcase-detail is-{{ $visual }}">
+  {{ if $photos }}
+  <div class="shot-viewer is-{{ $visual }}" data-shot-viewer>
+    <div class="shot-stage">
+      {{ if gt $total 1 }}
+      <button type="button" class="shot-arrow is-prev" data-dir="-1" aria-label="{{ T "showcase_prev" }}">‹</button>
+      {{ end }}
+      <button type="button" class="shot-frame" data-open aria-label="{{ T "showcase_enlarge" }}">
+        <img class="shot-current" src="{{ partial "showcase-src.html" (dict "slug" $slug "name" (index $photos 0)) }}" alt="{{ .Title }}">
+      </button>
+      {{ if gt $total 1 }}
+      <button type="button" class="shot-arrow is-next" data-dir="1" aria-label="{{ T "showcase_next" }}">›</button>
+      <p class="shot-count" data-count>1 / {{ $total }}</p>
+      {{ end }}
+    </div>
+    {{ if gt $total 1 }}
+    <div class="shot-film" role="tablist" aria-label="{{ T "showcase_gallery" }}">
+      {{ range $i, $name := $photos }}
+      <button type="button" class="shot-thumb{{ if eq $i 0 }} is-on{{ end }}" role="tab" data-src="{{ partial "showcase-src.html" (dict "slug" $slug "name" $name) }}" aria-label="{{ T "showcase_photo_n" (add $i 1) }}" aria-selected="{{ if eq $i 0 }}true{{ else }}false{{ end }}">
+        <img src="{{ partial "showcase-src.html" (dict "slug" $slug "name" $name) }}" alt="">
+      </button>
+      {{ end }}
+    </div>
+    {{ end }}
+    <dialog class="shot-lightbox">
+      <div class="shot-lightbox-layout">
+        {{ if gt $total 1 }}
+        <button type="button" class="shot-arrow is-prev" data-dir="-1" aria-label="{{ T "showcase_prev" }}">‹</button>
+        {{ end }}
+        <img src="{{ partial "showcase-src.html" (dict "slug" $slug "name" (index $photos 0)) }}" alt="{{ .Title }}">
+        {{ if gt $total 1 }}
+        <button type="button" class="shot-arrow is-next" data-dir="1" aria-label="{{ T "showcase_next" }}">›</button>
+        <p class="shot-count" data-count>1 / {{ $total }}</p>
+        {{ end }}
+        <form method="dialog">
+          <button class="shot-close" aria-label="{{ T "showcase_close" }}">×</button>
+        </form>
+      </div>
+    </dialog>
+  </div>
+  {{ end }}
+
+  <div class="showcase-panel">
+    {{ with .Params.tags }}
+    <ul class="showcase-tags">
+      {{ range . }}<li>{{ . }}</li>{{ end }}
+    </ul>
+    {{ end }}
+
+    <div class="showcase-story">
+      {{ with .Params.problem }}
+      <div class="showcase-fact">
+        <p class="showcase-label">{{ T "showcase_problem" }}</p>
+        <p class="showcase-text">{{ . }}</p>
+      </div>
+      {{ end }}
+      {{ with .Params.audience }}
+      <div class="showcase-fact">
+        <p class="showcase-label">{{ T "showcase_audience" }}</p>
+        <p class="showcase-text">{{ . }}</p>
+      </div>
+      {{ end }}
+    </div>
+
+    {{ with .Content }}
+    <div class="showcase-copy">
+      <p class="showcase-label">{{ T "showcase_offer" }}</p>
+      {{ . }}
+    </div>
+    {{ end }}
+  </div>
+
+  {{ with $clips }}
+  <div class="showcase-clips">
+    {{ range . }}
+    <video class="showcase-video" controls preload="none" src="{{ printf "media/showcase/%s/%s" $slug . | relURL }}"></video>
+    {{ end }}
+  </div>
+  {{ end }}
+
+  <div class="showcase-cta">
+    <div>
+      <p class="kicker">{{ T "contact" }}</p>
+      <h2>{{ T "showcase_cta_title" }}</h2>
+      <p>{{ T "showcase_cta_body" }}</p>
+    </div>
+    <a class="btn btn-primary" href="mailto:{{ site.Params.email }}?subject={{ .Title | urlquery }}">{{ T "showcase_cta_btn" }}</a>
+  </div>
+
+  {{ with .Parent }}
+  <p class="showcase-back"><a class="text-link" href="{{ .RelPermalink }}">← {{ T "showcase_back" }}</a></p>
+  {{ end }}
+</article>
+{{ end }}

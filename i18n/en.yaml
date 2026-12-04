@@ -87,3 +87,27 @@ hero_affil: School of Civil Engineering, Chongqing University & School of Archit
 hero_name_tag: Intelligent Construction · Structural Intelligence
 hero_lead_html: "<em>Reimagining construction</em> with structures, data, and intelligence."
 photo_wall_alt: "Research photo wall: structural models, construction robots, intelligent design and inspection interfaces"
+showcase: Showcase
+showcase_kicker: Showcase
+showcase_cat_app: Field apps
+showcase_cat_light: Structured-light inspection
+showcase_cat_hoist: Hoisting
+showcase_cat_robot: Robots
+showcase_cat_fem: Finite-element analysis
+showcase_cat_other: Data
+showcase_problem: On site
+showcase_audience: Who uses it
+showcase_offer: What you get
+showcase_gallery: Photos
+showcase_prev: Previous
+showcase_next: Next
+showcase_close: Close
+showcase_enlarge: Open large view
+showcase_photo_n: Photo {{ . }}
+showcase_photos:
+  other: "{{ . }} photos"
+showcase_open: View
+showcase_cta_title: Get in touch
+showcase_cta_body: Write if you want a walkthrough or a collaboration.
+showcase_cta_btn: Write an email
+showcase_back: Back to showcase

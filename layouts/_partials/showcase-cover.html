@@ -1,0 +1,6 @@
+{{ $media := partial "showcase-media.html" (dict "slug" .slug) }}
+{{ $found := "" }}
+{{ with index $media.photos 0 }}
+  {{ $found = printf "media/showcase/%s/%s" $.slug . }}
+{{ end }}
+{{ return $found }}

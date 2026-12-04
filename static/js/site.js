@@ -115,6 +115,93 @@
       if (e.target === sheet) sheet.close();
     });
   });
+
+  document.querySelectorAll("[data-shot-viewer]").forEach((root) => {
+    const thumbs = [...root.querySelectorAll(".shot-thumb")];
+    const img = root.querySelector(".shot-current");
+    const light = root.querySelector(".shot-lightbox");
+    const lightImg = light ? light.querySelector("img") : null;
+    const counts = [...root.querySelectorAll("[data-count]")];
+    if (!img) return;
+    const sources = thumbs.length ? thumbs.map((btn) => btn.dataset.src) : [img.getAttribute("src")];
+    let index = 0;
+    let dragX = null;
+    let dragged = false;
+
+    const show = (n, scroll) => {
+      if (!sources.length) return;
+      index = (n + sources.length) % sources.length;
+      const src = sources[index];
+      img.src = src;
+      if (lightImg) lightImg.src = src;
+      const label = thumbs[index] ? thumbs[index].getAttribute("aria-label") : img.alt;
+      if (label) {
+        img.alt = label;
+        if (lightImg) lightImg.alt = label;
+      }
+      counts.forEach((el) => {
+        el.textContent = `${index + 1} / ${sources.length}`;
+      });
+      thumbs.forEach((btn, i) => {
+        const on = i === index;
+        btn.classList.toggle("is-on", on);
+        btn.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      if (scroll && thumbs[index]) {
+        thumbs[index].scrollIntoView({ inline: "center", block: "nearest", behavior: reduce ? "auto" : "smooth" });
+      }
+    };
+
+    thumbs.forEach((btn, i) => btn.addEventListener("click", () => show(i, true)));
+    root.querySelectorAll("[data-dir]").forEach((btn) => {
+      btn.addEventListener("click", () => show(index + Number(btn.dataset.dir), true));
+    });
+
+    const openBtn = root.querySelector("[data-open]");
+    if (openBtn && light && typeof light.showModal === "function") {
+      openBtn.addEventListener("click", (e) => {
+        if (dragged) {
+          dragged = false;
+          e.preventDefault();
+          return;
+        }
+        show(index, false);
+        light.showModal();
+      });
+      light.addEventListener("click", (e) => {
+        if (!e.target.closest("img, .shot-arrow, .shot-close, form")) light.close();
+      });
+    }
+
+    const bindSwipe = (el) => {
+      if (!el || sources.length < 2) return;
+      el.addEventListener("pointerdown", (e) => {
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        if (e.target.closest(".shot-arrow, .shot-close, .shot-thumb")) return;
+        dragX = e.clientX;
+        dragged = false;
+      });
+      el.addEventListener("pointerup", (e) => {
+        if (dragX == null) return;
+        const dx = e.clientX - dragX;
+        dragX = null;
+        if (Math.abs(dx) < 48) return;
+        dragged = true;
+        show(index + (dx < 0 ? 1 : -1), true);
+      });
+    };
+    bindSwipe(root.querySelector(".shot-stage"));
+    bindSwipe(light);
+
+    root.addEventListener("keydown", (e) => {
+      if (sources.length < 2) return;
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      e.preventDefault();
+      show(index + (e.key === "ArrowLeft" ? -1 : 1), true);
+    });
+
+    show(0, false);
+  });
 })();
 
 /* ---------- 论文检索 + 复制引用 ---------- */

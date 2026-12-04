@@ -87,3 +87,27 @@ hero_affil: 重庆大学土木工程学院 & 新疆工业学院建筑与土木�
 hero_name_tag: 智能建造 · 结构智能
 hero_lead_html: "用结构、数据与智能系统，<em>重新想象建造。</em>"
 photo_wall_alt: 课题组研究成果照片墙：结构模型、建造机器人、智能设计与检测界面
+showcase: 成果展示
+showcase_kicker: Showcase
+showcase_cat_app: 现场应用
+showcase_cat_light: 结构光检测
+showcase_cat_hoist: 吊装
+showcase_cat_robot: 机器人
+showcase_cat_fem: 有限元计算
+showcase_cat_other: 数据管理
+showcase_problem: 现场问题
+showcase_audience: 使用对象
+showcase_offer: 交付内容
+showcase_gallery: 案例照片
+showcase_prev: 上一张
+showcase_next: 下一张
+showcase_close: 关闭
+showcase_enlarge: 查看大图，可左右切换
+showcase_photo_n: 第 {{ . }} 张
+showcase_photos:
+  other: "{{ . }} 张"
+showcase_open: 查看介绍
+showcase_cta_title: 联系合作
+showcase_cta_body: 需要现场演示或合作交流，直接来信即可。
+showcase_cta_btn: 发邮件
+showcase_back: 返回成果展示

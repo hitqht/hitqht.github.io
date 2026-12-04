@@ -1,16 +1,20 @@
 {{ $author := cond (eq site.Language.Lang "zh") site.Params.authorZh site.Params.authorEn }}
+{{/* GitHub Pages caches HTML for 10 minutes. A navigation version prevents
+     a newly added menu item from disappearing when a previously visited page
+     is still cached. Keep the page's canonical URL query-free in head.html. */}}
+{{ $navVersion := substr (readFile "hugo.toml" | md5) 0 10 }}
 <a class="skip-link" href="#home-start">{{ T "skip_to_content" }}</a>
 <div class="read-progress" id="read-progress" hidden></div>
 <nav class="site-nav" id="site-nav">
   <div class="nav-inner">
-    <a class="nav-brand" href="{{ site.Home.RelPermalink }}">{{ $author }}</a>
+    <a class="nav-brand" href="{{ site.Home.RelPermalink }}?nav={{ $navVersion }}">{{ $author }}</a>
     <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-menu">
       <span></span><span></span>
       <span class="sr-only">Menu</span>
     </button>
     <ul id="site-menu">
       {{ range site.Menus.main }}
-      <li><a href="{{ .URL }}"{{ if or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) }} class="active"{{ end }}>{{ .Name }}</a></li>
+      <li><a href="{{ .URL }}?nav={{ $navVersion }}"{{ if or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) }} class="active"{{ end }}>{{ .Name }}</a></li>
       {{ end }}
     </ul>
     <div class="lang-switch" aria-label="Language">
@@ -24,9 +28,9 @@
         {{ if eq .Language.Lang "zh" }}{{ $zhURL = .RelPermalink }}{{ end }}
         {{ if eq .Language.Lang "en" }}{{ $enURL = .RelPermalink }}{{ end }}
       {{ end }}
-      <a href="{{ $zhURL }}"{{ if eq .Site.Language.Lang "zh" }} class="current"{{ end }}>{{ T "lang_zh" }}</a>
+      <a href="{{ $zhURL }}?nav={{ $navVersion }}"{{ if eq .Site.Language.Lang "zh" }} class="current"{{ end }}>{{ T "lang_zh" }}</a>
       <span class="lang-sep" aria-hidden="true">/</span>
-      <a href="{{ $enURL }}"{{ if eq .Site.Language.Lang "en" }} class="current"{{ end }}>{{ T "lang_en" }}</a>
+      <a href="{{ $enURL }}?nav={{ $navVersion }}"{{ if eq .Site.Language.Lang "en" }} class="current"{{ end }}>{{ T "lang_en" }}</a>
     </div>
   </div>
 </nav>
@@ -107,3 +111,4 @@
   </div>
 </header>
 {{ end }}
+
